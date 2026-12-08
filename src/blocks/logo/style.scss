@@ -1,0 +1,40 @@
+.wp-block-emdotnet-logo {
+	line-height: 1;
+}
+
+.wp-block-emdotnet-logo__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7em;
+	color: inherit;
+	text-decoration: none;
+
+	&:hover .em-logo-slash {
+		transform: rotate(12deg);
+	}
+}
+
+.wp-block-emdotnet-logo__mark {
+	display: block;
+	width: auto;
+	height: var(--em-logo-height, 1.5rem);
+	overflow: visible;
+	flex-shrink: 0;
+
+	.em-logo-slash {
+		stroke: var(--wp--preset--color--accent);
+		transform-box: fill-box;
+		transform-origin: center;
+		transition: transform 0.25s ease;
+
+		@media (prefers-reduced-motion: reduce) {
+			transition: none;
+		}
+	}
+}
+
+.wp-block-emdotnet-logo__wordmark {
+	font-weight: 650;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}

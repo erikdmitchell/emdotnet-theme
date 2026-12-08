@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emdotnet/skill",
+	"version": "1.0.0",
+	"title": "Skill",
+	"category": "design",
+	"icon": "editor-code",
+	"description": "A single skill with its logo and label.",
+	"keywords": [ "skill", "logo", "language", "tool" ],
+	"textdomain": "emdotnet",
+	"parent": [ "emdotnet/skills" ],
+	"usesContext": [ "emdotnet/showLabels" ],
+	"attributes": {
+		"icon": {
+			"type": "string",
+			"default": ""
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"customIconId": {
+			"type": "number"
+		},
+		"customIconUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}
