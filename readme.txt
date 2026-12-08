@@ -1,47 +1,51 @@
-=== emdotnet ===
-Contributors: Erik Mitchell
-Tags: white, light, responsive-layout, featured-images, custom-menu, theme-options, translation-ready
-Requires at least: 3.5
-Tested up to: 5.6
-Stable tag: 1.0.1
+=== EMdotNET ===
+Contributors: erikdmitchell
+Requires at least: 6.6
+Tested up to: 6.8
+Requires PHP: 7.4
+Stable tag: 2.0.0
 License: GPLv2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-A robust theme built using the bootstrap framework with a touch of awesomeness.
+Block theme for erikmitchell.net: a single-page showcase of WordPress and web development skills.
 
-== Description ==
+== Structure ==
 
-A robust theme built using the bootstrap framework with a touch of awesomeness.
+theme.json          Design system: palette (light-dark() for automatic dark mode), type, spacing.
+style.css           Theme header + global CSS theme.json can't express (sticky header, Gravity Forms).
+templates/          front-page, page, index, 404.
+parts/              header, footer.
+patterns/           Homepage sections: hero, about, skills, contact (+ footer), and
+                    "Homepage" (all four) for the front page's content.
+src/blocks/         Custom blocks (source). Compiled to build/blocks — build/ is committed.
+assets/             Fonts (Inter, JetBrains Mono), logo + favicon SVGs, skill-icons.json.
+bin/                Generators for skill icons and fonts.
 
-We recommend you create a child theme of this theme for further customizations as this theme will offer updates periodically.
+== Homepage ==
 
-== Installation ==
+The front page template renders the static front page's content (Settings > Reading).
+Edit the homepage in Pages > Home. To start fresh, replace its content with the
+"Homepage" pattern (EMdotNet category).
 
-1. Upload `emdotnet` to the `/wp-content/theme/` directory
-2. Activate the theme through the 'Themes' (Appearance) menu in WordPress
+== Custom blocks ==
 
-== Frequently Asked Questions ==
+* emdotnet/skills — grid container (Monochrome or Brand colors style, label toggle).
+* emdotnet/skill  — one skill: pick a bundled logo, edit the label, or upload a custom logo.
+* emdotnet/logo   — the <em/> mark + wordmark, linked home.
 
-Coming soon...
+== Development ==
 
-== Screenshots ==
+npm install
+npm start            Watch + rebuild blocks.
+npm run build        Production build (run before committing).
+npm run lint:js
 
-Coming soon...
+Add a skill logo: add its simpleicons.org slug to bin/build-skill-icons.mjs, run `npm run build`.
 
-== Hooks and Filters ==
-
-Coming soon...
+Local: set define( 'WP_DEVELOPMENT_MODE', 'theme' ); in wp-config.php so pattern and
+theme.json changes aren't cached.
 
 == Changelog ==
 
-= 1.0.1 =
-
- * Fixed screenshot, blog posts layout, category layout and tag layout.
-
-= 1.0.0 =
-
- * Initial setup and theme build out.
-
-== Upgrade Notice ==
-
-None yet.
+= 2.0.0 =
+* Rebuilt as a block theme. Single-page layout with contact form on the homepage,
+  Skills block, new <em/> logo, automatic dark mode. Blog templates removed.

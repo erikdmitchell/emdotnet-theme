@@ -1,0 +1,33 @@
+/**
+ * Skills grid (front end + editor).
+ * Grid columns come from core layout support; this only handles the tiles.
+ */
+.wp-block-emdotnet-skills {
+	--em-skill-icon-size: 2.5rem;
+
+	padding: 0;
+	list-style: none;
+
+	// The editor wraps the appender in the grid; keep it compact.
+	> .block-list-appender {
+		align-self: center;
+		justify-self: start;
+	}
+}
+
+// Phones: three compact tiles per row instead of two tall ones.
+// (Beats core's single-class .wp-container-* grid rule on specificity.)
+@media (max-width: 600px) {
+	.wp-block-emdotnet-skills.is-layout-grid {
+		--em-skill-icon-size: 2rem;
+
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.75rem;
+
+		.wp-block-emdotnet-skill {
+			min-height: 6.5rem;
+			padding: 1rem 0.5rem;
+			gap: 0.5rem;
+		}
+	}
+}

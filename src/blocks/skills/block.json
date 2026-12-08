@@ -1,0 +1,45 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "emdotnet/skills",
+	"version": "1.0.0",
+	"title": "Skills",
+	"category": "design",
+	"icon": "editor-code",
+	"description": "A grid of skills, languages and tools, each shown with its logo.",
+	"keywords": [ "skills", "tech", "stack", "logos", "tools" ],
+	"textdomain": "emdotnet",
+	"attributes": {
+		"showLabels": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"providesContext": {
+		"emdotnet/showLabels": "showLabels"
+	},
+	"styles": [
+		{ "name": "default", "label": "Monochrome", "isDefault": true },
+		{ "name": "brand", "label": "Brand colors" }
+	],
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true
+		},
+		"layout": {
+			"default": {
+				"type": "grid",
+				"minimumColumnWidth": "10rem"
+			},
+			"allowSwitching": false,
+			"allowInheriting": false
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

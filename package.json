@@ -1,16 +1,21 @@
 {
   "name": "emdotnet-theme",
-  "version": "1.0.1",
-  "description": "EMdotNet theme.",
-  "main": "gulpfile.js",
+  "version": "2.0.0",
+  "description": "Block theme for erikmitchell.net.",
+  "private": true,
   "scripts": {
-    "test": "echo \"EMdotNet theme\" && exit 1"
+    "build": "npm run icons && wp-scripts build --webpack-src-dir=src --output-path=build --webpack-copy-php",
+    "start": "npm run icons && wp-scripts start --webpack-src-dir=src --output-path=build --webpack-copy-php",
+    "icons": "node bin/build-skill-icons.mjs",
+    "fonts": "node bin/copy-fonts.mjs",
+    "lint:js": "wp-scripts lint-js src",
+    "lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
+    "format": "wp-scripts format src"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/erikdmitchell/emdotnet-theme.git"
   },
-  "keywords": [],
   "author": "Erik Mitchell",
   "license": "GPL-3.0",
   "bugs": {
@@ -18,34 +23,16 @@
   },
   "homepage": "https://github.com/erikdmitchell/emdotnet-theme#readme",
   "devDependencies": {
-    "gulp": "^4.0.2",
-    "gulp-autoprefixer": "^5.0.0",
-    "gulp-cache": "^1.0.2",
-    "gulp-concat": "^2.6.1",
-    "gulp-cssbeautify": "^1.0.1",
-    "gulp-filter": "^5.1.0",
-    "gulp-ignore": "^2.0.2",
-    "gulp-imagemin": "",
-    "gulp-jsbeautifier": "^3.0.0",
-    "gulp-jshint": "^2.0.4",
-    "gulp-load-plugins": "^2.0.6",
-    "gulp-newer": "",
-    "gulp-notify": "",
-    "gulp-phpcbf": "^0.1.2",
-    "gulp-phpcs": "^2.1.0",
-    "gulp-plumber": "^1.1.0",
-    "gulp-rename": "^1.2.2",
-    "gulp-sass": "^3.1.0",
-    "gulp-sourcemaps": "^2.6.5",
-    "gulp-stylelint": "^9.0.0",
-    "gulp-uglify": "^3.0.2",
-    "gulp-uglifycss": "",
-    "gulp-util": "",
-    "gulp-zip": "^3.2.0",
-    "jshint": "^2.12.0",
-    "jshint-stylish": "",
-    "run-sequence": "",
-    "stylelint": "^10.1.0"
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@wordpress/scripts": "^37.3.0",
+    "simple-icons": "^16.40.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "@wordpress/block-editor": "^20.2.0",
+    "@wordpress/blocks": "^17.3.0",
+    "@wordpress/components": "^45.1.0",
+    "@wordpress/core-data": "^9.3.0",
+    "@wordpress/i18n": "^7.3.0"
+  }
 }

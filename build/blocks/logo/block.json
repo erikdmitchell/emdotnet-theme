@@ -1,0 +1,47 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "emdotnet/logo",
+  "version": "1.0.0",
+  "title": "Site Logo (<em/>)",
+  "category": "theme",
+  "icon": "editor-code",
+  "description": "The <em/> logo mark with an optional wordmark, linked to the homepage.",
+  "keywords": [
+    "logo",
+    "brand",
+    "site title"
+  ],
+  "textdomain": "emdotnet",
+  "attributes": {
+    "showWordmark": {
+      "type": "boolean",
+      "default": true
+    },
+    "wordmark": {
+      "type": "string",
+      "default": ""
+    },
+    "markHeight": {
+      "type": "string",
+      "default": "1.5rem"
+    }
+  },
+  "supports": {
+    "html": false,
+    "color": {
+      "text": true,
+      "background": false,
+      "link": false
+    },
+    "typography": {
+      "fontSize": true
+    },
+    "spacing": {
+      "margin": true
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "render": "file:./render.php"
+}
