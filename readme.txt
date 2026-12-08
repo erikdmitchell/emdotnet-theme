@@ -14,10 +14,17 @@ theme.json          Design system: palette (light-dark() for automatic dark mode
 style.css           Theme header + global CSS theme.json can't express (sticky header, Gravity Forms).
 templates/          front-page, page, index, 404.
 parts/              header, footer.
-patterns/           Homepage sections: hero, about, skills, contact (+ footer).
+patterns/           Homepage sections: hero, about, skills, contact (+ footer), and
+                    "Homepage" (all four) for the front page's content.
 src/blocks/         Custom blocks (source). Compiled to build/blocks — build/ is committed.
 assets/             Fonts (Inter, JetBrains Mono), logo + favicon SVGs, skill-icons.json.
 bin/                Generators for skill icons and fonts.
+
+== Homepage ==
+
+The front page template renders the static front page's content (Settings > Reading).
+Edit the homepage in Pages > Home. To start fresh, replace its content with the
+"Homepage" pattern (EMdotNet category).
 
 == Custom blocks ==
 
