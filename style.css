@@ -180,12 +180,52 @@ body {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.5rem;
+	min-width: 2.5rem;
 	height: 2.5rem;
+	padding: 0 0.6rem;
+	box-sizing: border-box;
+	white-space: nowrap;
+	font-size: var(--wp--preset--font-size--small);
 	border-radius: 10px;
 	background: var(--wp--preset--color--accent-soft);
 	color: var(--wp--preset--color--accent);
 	font-weight: 600;
+	margin: 0;
+}
+
+/* Proof-point stats in the About section. */
+.em-stats {
+	padding-block: var(--wp--preset--spacing--60);
+	border-block: 1px solid var(--wp--preset--color--border);
+}
+
+.em-stat {
+	gap: 0.35rem !important;
+}
+
+.em-stat .em-stat__value {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--xx-large);
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.035em;
+	color: var(--wp--preset--color--contrast);
+	font-variant-numeric: tabular-nums;
+}
+
+.em-stat .em-stat__label {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--small);
+	color: var(--wp--preset--color--muted);
+}
+
+/* Skill group headings: "Languages", "Testing & quality"... */
+.em-group-title {
+	font-family: var(--wp--preset--font-family--mono);
+	font-size: var(--wp--preset--font-size--small) !important;
+	font-weight: 500;
+	letter-spacing: 0.02em;
+	color: var(--wp--preset--color--muted);
 	margin: 0;
 }
 

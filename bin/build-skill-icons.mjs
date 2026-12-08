@@ -42,6 +42,13 @@ const SKILLS = [
 	'webpack',
 	'vite',
 	'jest',
+	'vitest',
+	'eslint',
+	'prettier',
+	'biome',
+	'zod',
+	'pnpm',
+	'gnubash',
 	'git',
 	'github',
 	'githubactions',
@@ -55,6 +62,17 @@ const SKILLS = [
 	'nginx',
 	'apache',
 	'linux',
+	'pantheon',
+	'newrelic',
+	// Data & UI libraries.
+	'redux',
+	'reacthookform',
+	'apacheecharts',
+	'chartdotjs',
+	'leaflet',
+	// AI.
+	'claude',
+	'anthropic',
 ];
 
 const relativeLuminance = ( hex ) => {
